@@ -1,0 +1,346 @@
+/* Custom variables for theme consistency */
+:root {
+    --bg-gradient: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    --card-bg: #ffffff;
+    --card-border: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-color: #0f172a;
+    --font-sans: 'Outfit', 'Poppins', sans-serif;
+
+    /* Button Colors */
+    --color-success: #0f172a;
+    --color-success-text: #ffffff;
+    --color-warning: #475569;
+    --color-warning-text: #ffffff;
+    --color-danger: #cbd5e1;
+    --color-danger-text: #0f172a;
+    --color-primary: #0f172a;
+    --color-primary-text: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+/* Header Styles */
+.app-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.app-header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+}
+
+.app-header p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+/* Main Container Grid */
+.main-container {
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Card Style */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.card .description {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+}
+
+/* Question 2: Stopwatch Display & Buttons */
+.stopwatch-display {
+    font-size: 4rem;
+    font-weight: 800;
+    text-align: center;
+    margin: 1.5rem 0;
+    font-family: monospace;
+    color: var(--text-primary);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Generic Button Styles */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-success {
+    background: var(--color-success);
+    color: var(--color-success-text);
+}
+
+.btn-warning {
+    background: var(--color-warning);
+    color: var(--color-warning-text);
+}
+
+.btn-danger {
+    background: var(--color-danger);
+    color: var(--color-danger-text);
+    border: 1px solid #94a3b8;
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: var(--color-primary-text);
+}
+
+/* Question 3: To-Do List Styles */
+.todo-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.todo-form input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: #f8fafc;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border 0.2s ease;
+}
+
+.todo-form input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+.todo-form input:focus {
+    border-color: var(--accent-color);
+}
+
+.todo-list {
+    list-style: none;
+    overflow-y: auto;
+    max-height: 250px;
+    padding-right: 0.5rem;
+}
+
+.todo-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: #f8fafc;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.todo-list li.completed span {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.todo-item-content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.todo-item-content input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.btn-delete {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-delete:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: #000000;
+}
+
+/* Question 1: Fortune Generator Styles */
+.fortune-container {
+    width: 100%;
+    max-width: 700px;
+    margin: 2rem 0;
+}
+
+.fortune-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* Default state of the fortune box */
+.fortune-box {
+    flex: 1;
+    min-width: 280px;
+    min-height: 80px;
+    padding: 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.theme-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.theme-btn {
+    width: 25px;
+    height: 25px;
+    border-radius: 4px;
+    border: 2px solid white;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.theme-btn:hover {
+    transform: scale(1.15);
+}
+
+/* Color palettes for styling the buttons (matches output mockup) */
+.theme-1 {
+    background-color: #a9dfbf;
+}
+
+.theme-2 {
+    background-color: #f7dc6f;
+}
+
+.theme-3 {
+    background-color: #85c1e9;
+}
+
+.theme-4 {
+    background-color: #f5b041;
+}
+
+/* The 4 customizer themes applied dynamically to the fortune box */
+.theme-box-1 {
+    background-color: #e2f0d9 !important;
+    color: #385723 !important;
+    border: 4px solid #548235 !important;
+    font-family: 'Playfair Display', serif !important;
+    font-size: 1.1rem !important;
+}
+
+.theme-box-2 {
+    background-color: #ddebf7 !important;
+    color: #1f4e78 !important;
+    border: 4px solid #2f5597 !important;
+    font-family: 'Courier Prime', monospace !important;
+    font-size: 1.25rem !important;
+}
+
+.theme-box-3 {
+    background-color: #fce4d6 !important;
+    color: #833c0c !important;
+    border: 4px solid #c65911 !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 1.15rem !important;
+}
+
+.theme-box-4 {
+    background-color: #f2eefb !important;
+    color: #4a154b !important;
+    border: 4px solid #7b2cbf !important;
+    font-family: 'Lora', serif !important;
+    font-size: 1.05rem !important;
+}
+
+/* Footer Style */
+.app-footer {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--card-border);
+    width: 100%;
+    max-width: 1000px;
+}

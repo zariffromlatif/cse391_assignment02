@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 2 - CSE391</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital@0;1&family=Courier+Prime&family=Poppins:wght@300;400;600&family=Lora:ital@1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="app-header">
+        <h1>Assignment 2 - CSE391</h1>
+    </header>
+
+    <main class="main-container">
+        <section class="card stopwatch-card">
+            <h2>Stopwatch</h2>
+            <p class="description">Counts in multiples of 3 seconds and stops at 30 seconds unless reset.</p>
+            <div class="stopwatch-display" id="stopwatch-display">0</div>
+            <div class="controls">
+                <button id="btn-start" class="btn btn-success">Start</button>
+                <button id="btn-stop" class="btn btn-warning">Stop</button>
+                <button id="btn-reset" class="btn btn-danger">Reset</button>
+            </div>
+        </section>
+
+
+        <section class="card todo-card">
+            <h2>To-Do List</h2>
+            <p class="description">Add, track, and delete tasks.</p>
+
+            <form id="todo-form" class="todo-form">
+                <input type="text" id="todo-input" placeholder="Type a task here..." required>
+                <button type="submit" class="btn btn-primary">Add Task</button>
+            </form>
+
+            <ul id="todo-list" class="todo-list">
+
+            </ul>
+        </section>
+    </main>
+
+
+    <section class="fortune-container">
+        <div class="fortune-wrapper">
+            <div id="fortune-box" class="fortune-box">
+
+                <span id="fortune-text">Fortune is loading...</span>
+            </div>
+
+
+            <div class="theme-buttons">
+                <button class="theme-btn theme-1" data-theme="theme-1" title="Theme 1"></button>
+                <button class="theme-btn theme-2" data-theme="theme-2" title="Theme 2"></button>
+                <button class="theme-btn theme-3" data-theme="theme-3" title="Theme 3"></button>
+                <button class="theme-btn theme-4" data-theme="theme-4" title="Theme 4"></button>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="app-footer">
+        <p>&copy; Zarif Latif</p>
+    </footer>
+
+
+    <script src="app.js"></script>
+</body>
+
+</html>
